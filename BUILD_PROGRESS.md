@@ -158,3 +158,7 @@ Owner decisions D-007 and D-014 (above); then the Antigravity review.
 
 ## 2026-12-06 - Stage S1: read result aloud (D-035)
 Added `medcheck_ui/speech.py`, `medcheck_ui/assets/speech.js`, `tests/test_ui_speech.py`, `docs/READ_ALOUD.md`; `app.py` mounts the button after the status banner (optional; any failure is swallowed so a result is never hidden). 14 new tests pass locally with a stub for the missing `rapidfuzz`; the Streamlit-based suites could not be run in this environment (streamlit not installed) and are left to CI. Not verified: a real browser, real voices.
+
+
+## 2026-12-06 - Stage S2: capture guidance (D-036)
+Added `medcheck/capture_quality.py`, config thresholds (UNCALIBRATED), `tests/test_capture_quality.py` (15 passing locally), `docs/CAPTURE_GUIDANCE.md`; `app.py` shows advice under the preview. Open: measuring warnings against the known-unreadable development photos (photos are not in the repository) and the false-warning rate on good photos.

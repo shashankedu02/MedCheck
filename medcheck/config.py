@@ -47,6 +47,14 @@ MIN_IMAGE_SIDE = 300
 MAX_WORKING_LONG_SIDE = 3000
 ALLOWED_IMAGE_FORMATS = ("JPEG", "PNG", "WEBP")
 
+# --- Capture guidance (UNCALIBRATED; advice only, never blocks or changes a check) ------------------------------
+CAPTURE_ADVICE_LONG_SIDE = 800          # the photo is shrunk to this long side before measuring, so values do not depend on resolution
+CAPTURE_MIN_SIDE_ADVISED = 800          # shorter side in pixels below which "move closer" is suggested
+CAPTURE_BLUR_LAPLACIAN_MIN = 60.0       # variance of the Laplacian below this: "looks blurred"
+CAPTURE_GLARE_PIXEL_VALUE = 250         # a pixel at or above this brightness (0-255) counts as blown out
+CAPTURE_GLARE_FRACTION_MAX = 0.03       # share of blown-out pixels above this: "reduce glare"
+CAPTURE_DARK_MEAN_MAX = 70.0            # mean brightness below this: "needs more light"
+
 # --- OCR (UNCALIBRATED) -------------------------------------------------------
 OCR_LANGUAGE = "eng"
 OCR_TIMEOUT_SECONDS = 25

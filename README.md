@@ -71,6 +71,9 @@ Upload the images from `demo_images\` one at a time and press **Check this photo
 
 These are **synthetic test fixtures** (rendered text built from public list values), not photographs of affected medicines. Every image carries a red in-frame banner "TEST FIXTURE - SYNTHETIC - NOT A REAL MEDICINE"; keep it visible if you print and photograph one. They show how the software behaves; their pass rate is not evidence of accuracy on real photographs and is recorded separately (`evaluation/results/fixtures/`). `tests/test_demo.py` verifies every row above.
 
+## Capture guidance
+Under the photo preview, MedCheck may suggest a retake (blur, glare, dark, small). It is advice only and never blocks or changes a check. The thresholds were set on synthetic images and are not yet measured on real photos: [docs/CAPTURE_GUIDANCE.md](docs/CAPTURE_GUIDANCE.md).
+
 ## Read aloud
 The result screen has a "Read result aloud" button that speaks the same words as the screen, with the batch spelled out character by character. It uses only voices installed on the device and is disabled if there is none. Not yet checked in a real browser; see [docs/READ_ALOUD.md](docs/READ_ALOUD.md).
 

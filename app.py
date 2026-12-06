@@ -43,6 +43,13 @@ except Exception:  # noqa: BLE001
     def sidebar_note() -> str:  # type: ignore[misc]
         return "Photos are processed in memory on the machine running this app. MedCheck does not save, log or forward them."
 
+try:  # capture guidance (advice only); optional, never affects a check
+    from medcheck.capture_quality import GENERAL as CAPTURE_GENERAL
+    from medcheck.capture_quality import assess as assess_capture
+    from medcheck.image_input import load_image as _load_for_advice
+except Exception:  # noqa: BLE001
+    assess_capture = None
+
 try:  # read-aloud button; optional, never affects a check
     from medcheck_ui.speech import render_read_aloud
 except Exception:  # noqa: BLE001
@@ -68,6 +75,18 @@ FIELD_WORDS = {FieldState.READ: "agreed by the OCR passes - not yet checked agai
 def show_field(label: str, state: FieldState, raw: str | None, note: str = "") -> None:
     value = raw if raw else "-"
     st.text(f"{label}: {value}   [{FIELD_WORDS[state]}]" + (f" - {note}" if note else ""))
+
+
+def render_capture_advice(data: bytes) -> None:
+    """Guidance before the scan. Never blocks the check, never changes a result; measured in memory and discarded."""
+    if assess_capture is None:
+        return
+    try:
+        advice = assess_capture(_load_for_advice(data).image)
+    except Exception:  # noqa: BLE001 - an unreadable file is explained by the pipeline when the user checks it
+        return
+    if advice:
+        st.info("Before you check, this photo may be hard to read:\n\n" + "\n".join(f"- {a.message}" for a in advice) + f"\n\n{CAPTURE_GENERAL}\n\nYou can still check it.")
 
 
 def render_status(result: ScanResult, period: str) -> None:
@@ -314,6 +333,7 @@ def render_tool(pipeline: MedCheckPipeline, period: str, stage) -> None:
             st.image(data, caption="Your photo (not stored)", use_container_width=True)
         except Exception:  # an unreadable file must reach the pipeline, which explains the problem
             st.caption("A preview is not available for this file.")
+        render_capture_advice(data)
         if st.button("Check this photo", type="primary"):
             set_stage(stage, "scanning")  # the beam sweeps while the real OCR below runs
             with st.spinner("Reading the photo..."):
