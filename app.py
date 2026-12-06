@@ -43,6 +43,11 @@ except Exception:  # noqa: BLE001
     def sidebar_note() -> str:  # type: ignore[misc]
         return "Photos are processed in memory on the machine running this app. MedCheck does not save, log or forward them."
 
+try:  # read-aloud button; optional, never affects a check
+    from medcheck_ui.speech import render_read_aloud
+except Exception:  # noqa: BLE001
+    render_read_aloud = None
+
 try:  # result presentation (status banner, reading cards, notes); without it the basic native rendering below is used
     from medcheck_ui import result as result_view
 except Exception:  # noqa: BLE001
@@ -69,6 +74,11 @@ def render_status(result: ScanResult, period: str) -> None:
     """Status banner, reading cards and (for an alert) the matched record; basic native rendering if the view is unavailable."""
     if result_view is not None:
         st.html(result_view.top_html(result, period))
+        if render_read_aloud is not None and not plain_ui():
+            try:
+                render_read_aloud(result, period)
+            except Exception:  # noqa: BLE001 - a speech failure must never hide or change a result
+                pass
     else:
         render_status_basic(result, period)
 

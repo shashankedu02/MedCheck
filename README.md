@@ -71,6 +71,9 @@ Upload the images from `demo_images\` one at a time and press **Check this photo
 
 These are **synthetic test fixtures** (rendered text built from public list values), not photographs of affected medicines. Every image carries a red in-frame banner "TEST FIXTURE - SYNTHETIC - NOT A REAL MEDICINE"; keep it visible if you print and photograph one. They show how the software behaves; their pass rate is not evidence of accuracy on real photographs and is recorded separately (`evaluation/results/fixtures/`). `tests/test_demo.py` verifies every row above.
 
+## Read aloud
+The result screen has a "Read result aloud" button that speaks the same words as the screen, with the batch spelled out character by character. It uses only voices installed on the device and is disabled if there is none. Not yet checked in a real browser; see [docs/READ_ALOUD.md](docs/READ_ALOUD.md).
+
 ## Reviewing, correcting or typing the batch
 Under every result MedCheck shows the batch it read and lets you correct it or type it when OCR found none. A typed or corrected batch goes through the same checks, is labelled as yours, never counts as OCR evidence and never confirms the product; a number that matches nothing (whether OCR read it, you corrected it or you typed it) gives `No alert found` only after you tick that you compared it with the one printed on the pack. Until you do, the result is `Unable to verify` and the batch is shown back to you, because OCR can read look-alike characters (S for 5, O for 0, I for 1) wrongly and consistently. An alert is never delayed for this. When the OCR passes disagreed, the different readings appear as buttons above the batch box: clicking one only fills the box with that exact text (nothing is chosen for you, it is never confirmed or submitted by the click, and the confirmation tick is cleared); you still compare it with the pack, tick the box and press the button.
 
