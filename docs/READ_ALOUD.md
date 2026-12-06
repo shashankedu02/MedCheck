@@ -25,6 +25,13 @@ The stage component still receives only a phase and a status name. This second c
 contains the batch number the user is already looking at. The text goes to JavaScript running in the same page and is not
 sent anywhere by MedCheck.
 
+## Existing tests adjusted
+`tests/test_ui_scene.py::_components` used to return every browser component and several tests assert exactly one, carrying
+only a phase and a status. It now selects the stage component by name (`medcheck_stage`), so those privacy assertions apply
+unchanged to the stage. The speech component is a second, separately named component. This was needed because CI failed on
+the first push (17930ed) with the extra component present; the exact failing assertion could not be read from the public
+logs, so the fix is inferred from the tests that count components and is confirmed only by the next CI run.
+
 ## Tests and what they do not cover
 `tests/test_ui_speech.py` (14 tests): spelling, order, every spoken sentence present on screen, no action check for a
 no-alert, no batch line when no batch was read, preserved photo alert first, no network or storage calls in the script, and

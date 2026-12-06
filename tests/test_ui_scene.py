@@ -113,8 +113,14 @@ def test_status_tint_mapping_never_invents_a_verdict():
     assert b >= g > r
 
 
-def _components(at):
+def _all_components(at):
     return [n for n in at.main if type(n).__name__ == "UnknownElement" and getattr(n, "type", "") == "bidi_component"]
+
+
+def _components(at):
+    """The 3D stage component only. The read-aloud component (D-035) is separate and is checked in tests/test_ui_speech.py;
+    the privacy rule below (a phase and a status name, nothing else) still applies to the stage."""
+    return [n for n in _all_components(at) if n.proto.component_name == "medcheck_stage"]
 
 
 def test_browser_component_never_receives_photo_text_or_batch(monkeypatch):
