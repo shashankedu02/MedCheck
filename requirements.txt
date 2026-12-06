@@ -10,7 +10,7 @@
 # number as the headless wheel used in testing). It needs libGL, so packages.txt lists libgl1 and libglib2.0-0 (D-034).
 # Tesseract itself is a native program: locally a separate install, on Community Cloud packages.txt (tesseract-ocr).
 # OCR calls the tesseract executable directly (image via stdin), so no image is written to a temp file.
-streamlit==1.67.0
+streamlit==1.68.0
 opencv-python==5.0.0.93
 pillow==13.0.0
 numpy==2.5.4
