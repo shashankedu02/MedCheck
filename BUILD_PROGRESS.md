@@ -162,3 +162,7 @@ Added `medcheck_ui/speech.py`, `medcheck_ui/assets/speech.js`, `tests/test_ui_sp
 
 ## 2026-12-06 - Stage S2: capture guidance (D-036)
 Added `medcheck/capture_quality.py`, config thresholds (UNCALIBRATED), `tests/test_capture_quality.py` (15 passing locally), `docs/CAPTURE_GUIDANCE.md`; `app.py` shows advice under the preview. Open: measuring warnings against the known-unreadable development photos (photos are not in the repository) and the false-warning rate on good photos.
+
+
+## 2026-12-06 - Stage S6 (document only): fresh-set protocol
+Added `docs/FRESH_SET_PROTOCOL.md` (draft, not executed, D-014 still OPEN). Needs photos, consent and a labeller from the owner; no number was produced.
