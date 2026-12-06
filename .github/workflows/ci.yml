@@ -24,9 +24,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: requirements*.txt
       - name: Python dependencies (pinned)
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt pip-audit
+      - name: Known-vulnerability scan of runtime dependencies
+        run: pip-audit -r requirements.txt --no-deps --disable-pip
       - name: Dataset is exactly reproducible from the official extraction
         run: python scripts/build_dataset.py --check
       - name: Test suite

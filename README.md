@@ -32,7 +32,7 @@ Windows (developed on Windows 11), Python 3.13, and Tesseract OCR 5.x with Engli
 ```powershell
 cd D:\MedCheck
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pip install --no-deps -r requirements-ocr.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```

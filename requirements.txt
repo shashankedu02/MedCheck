@@ -1,4 +1,4 @@
-# Every runtime dependency, pinned. One file so Streamlit Community Cloud (which reads only requirements.txt) installs
+# Every runtime dependency, pinned (test tools are in requirements-dev.txt, so the hosted app does not install them). One file so Streamlit Community Cloud (which reads only requirements.txt) installs
 # the same set the app was verified with, including the primary OCR engine (RapidOCR + onnxruntime).
 # Verified together on Windows 11 / Python 3.13.5 / Tesseract 5.5.3 (see BUILD_PROGRESS.md). Linux wheels for every pin
 # below exist for CPython 3.13 (checked with `pip download --platform manylinux --python-version 3.13`); the first full
@@ -15,7 +15,6 @@ opencv-python==5.0.0.93
 pillow==13.0.0
 numpy==2.5.4
 RapidFuzz==3.14.6
-pytest==9.2.0
 
 # Primary OCR engine (models ship inside the rapidocr wheel; no download at run time; hashes pinned in medcheck/config.py).
 rapidocr-onnxruntime==1.2.3
