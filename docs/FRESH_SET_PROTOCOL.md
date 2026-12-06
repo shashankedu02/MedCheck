@@ -30,7 +30,7 @@ choices), the rest **held-out** (run once per design and then, if a design was c
 computed by `scripts` code, not by hand, and committed before any run.
 
 ## 4. Running
-Use `scripts/run_real_evaluation.py` unchanged for the baseline (record commit, dataset SHA-256, engine versions, thresholds).
+Use `scripts/run_evaluation.py` unchanged for the baseline (record commit, dataset SHA-256, engine versions, thresholds).
 Each candidate change is one commit, run alone, against the same photos, with its own run folder; no run is deleted.
 Photos are re-hashed after the run and must match.
 
